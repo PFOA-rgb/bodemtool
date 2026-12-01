@@ -79,8 +79,9 @@
             <div style="flex: 1"></div>
             <div class="file-actions">
                 <button id="pilot-save" class="tb-btn" type="button" hidden>Online bewaren</button>
-                <a id="pilot-open" class="tb-btn" target="_blank" rel="noopener" hidden>Testproject openen</a>
-                <button id="pilot-load" class="tb-btn" type="button" hidden>Online versie ophalen</button>
+                <a id="pilot-open" class="tb-btn" target="_blank" rel="noopener" hidden>Online projecten</a>
+                <button id="pilot-load" class="tb-btn" type="button" hidden>Online projecten</button>
+                <button id="pilot-create" class="tb-btn" type="button" hidden>Bewaar als nieuw project</button>
                 <label class="tb-btn"
                     ><span id="load-project-label">Laden</span>
                     <input
@@ -950,8 +951,15 @@
         <dialog id="pilot-dialog" aria-labelledby="pilot-title">
             <form>
                 <h2 id="pilot-title">Online proef</h2>
-                <label for="pilot-code">Proefcode</label>
-                <input id="pilot-code" type="password" maxlength="128" required />
+                <p>Openbare proef. Gebruik alleen fictieve projectgegevens.</p>
+                <div id="pilot-name-field" hidden>
+                    <label for="pilot-name">Naam van het online project</label>
+                    <input id="pilot-name" type="text" maxlength="60" />
+                </div>
+                <div id="pilot-list-field" hidden>
+                    <label for="pilot-project-list">Project</label>
+                    <select id="pilot-project-list"></select>
+                </div>
                 <p id="pilot-status" role="status"></p>
                 <button type="submit" id="pilot-submit" class="primary-btn">Doorgaan</button>
                 <button type="button" class="tb-btn" data-pilot-close onclick="this.closest('dialog').close()">Sluiten</button>
@@ -960,6 +968,6 @@
         <script src="textures.js"></script>
         <script src="app.js"></script>
         <script src="pilot-config.js"></script>
-        <script src="pilot.js"></script>
+        <script src="pilot.js?v=openbare-proef"></script>
     </body>
 </html>

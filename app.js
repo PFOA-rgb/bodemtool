@@ -2058,6 +2058,7 @@ async function wisAlles() {
   try {
     closePhotoLightbox();
     await clearProjectStorage();
+    document.dispatchEvent(new Event("bodemtool:project-replaced"));
     fieldPhotoObjectUrls.forEach((url) => URL.revokeObjectURL(url));
     fieldPhotoObjectUrls = [];
     desktopPhotoObjectUrls.forEach((url) => URL.revokeObjectURL(url));
@@ -3076,6 +3077,7 @@ async function laadProject(event) {
       parsed = JSON.parse(await file.text());
     }
     const missingPhotos = await applyLoadedProject(parsed, zip, true);
+    document.dispatchEvent(new Event("bodemtool:project-replaced"));
     toonNotificatie(
       missingPhotos
         ? `Project geladen; ${missingPhotos} foto('s) ontbreken.`
