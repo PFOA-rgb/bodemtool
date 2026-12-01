@@ -1623,7 +1623,10 @@ let pendingPhotoCategory = null;
 const MAX_FIELD_PHOTOS = 4;
 const PHOTO_MAX_SIZE = 1600;
 const PHOTO_QUALITY = 0.8;
-const STORAGE_DB_NAME = "bodemtool-storage";
+const isOnlinePilot = new URLSearchParams(location.search).get("proef") === "online";
+const STORAGE_DB_NAME = isOnlinePilot
+  ? "bodemtool-online-proef"
+  : "bodemtool-storage";
 const STORAGE_DB_VERSION = 1;
 const PHOTO_STORE = "photos";
 const DRAFT_STORE = "drafts";
