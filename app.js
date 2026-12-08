@@ -417,11 +417,11 @@ function voegBodemLaagToe(d = null) {
             <label class="float-label">Type</label>
             <input type="text" class="custom-input inp-type-custom" value="${d?.t || ""}" style="display:${d && !DATA_BTYPES.includes(d.t) ? "block" : "none"}" onkeyup="updateUI()">
         </div>
-        <div style="flex:1" class="float-group">
+        <div style="flex:1" class="float-group drawing-option">
             <select class="float-input inp-textuur" onchange="updateUI()">${opts(DATA_TEXTUREN, d?.tx || "Geen")}</select>
             <label class="float-label">Textuur</label>
         </div>
-        <div style="display:flex; flex-direction:column; justify-content:center; margin-left:5px; gap:2px;">
+        <div class="drawing-option" style="display:flex; flex-direction:column; justify-content:center; margin-left:5px; gap:2px;">
             <button type="button" onclick="adjustOffset(this, -2)" style="width:20px; height:18px; font-size:10px; padding:0; cursor:pointer; background:#eee; border:1px solid #ccc; border-radius:3px;">▲</button>
             <button type="button" onclick="adjustOffset(this, 2)" style="width:20px; height:18px; font-size:10px; padding:0; cursor:pointer; background:#eee; border:1px solid #ccc; border-radius:3px;">▼</button>
             <input type="hidden" class="inp-offset" value="${offset}">
@@ -474,7 +474,7 @@ function voegOpnameLaagToe(d = null) {
             <label class="float-label">Type</label>
             <input type="text" class="custom-input r-type-custom" value="${defT}" style="display:${d && !DATA_OPNAMEWORTELS.includes(defT) ? "block" : "none"}" onkeyup="updateRootUI()">
         </div>
-        <div style="flex:1.5" class="float-group">
+        <div style="flex:1.5" class="float-group drawing-option">
             <select class="float-input r-style" onchange="updateRootUI()">
                 <option value="Cirkels" ${defS === "Cirkels" ? "selected" : ""}>⚪ Cirkels</option>
                 <option value="Balkjes" ${defS === "Balkjes" ? "selected" : ""}>▬ Balkjes</option>
@@ -486,8 +486,8 @@ function voegOpnameLaagToe(d = null) {
     <div class="row">
         <div style="flex:0 0 45px;" class="float-group"><select class="float-input r-oper" onchange="updateRootUI()">${opts(OPERATORS, defOp)}</select><label class="float-label">Op</label></div>
         <div style="flex:0 0 50px;" class="float-group"><input type="number" step="0.1" class="float-input r-diam" value="${d?.d || ""}" placeholder="cm" onkeyup="updateRootUI()"><label class="float-label">Ø</label></div>
-        <div style="flex:0 0 55px;" class="float-group"><select class="float-input r-size" onchange="updateRootUI()">${opts(SIZES, defSize)}</select><label class="float-label">Grootte</label></div>
-        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:flex-end; gap:2px;">
+        <div style="flex:0 0 55px;" class="float-group drawing-option"><select class="float-input r-size" onchange="updateRootUI()">${opts(SIZES, defSize)}</select><label class="float-label">Grootte</label></div>
+        <div class="drawing-option" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:flex-end; gap:2px;">
             <button type="button" onclick="adjustOffset(this, -2)" style="width:20px; height:18px; font-size:10px; padding:0; cursor:pointer; background:#eee; border:1px solid #ccc; border-radius:3px;">▲</button>
             <button type="button" onclick="adjustOffset(this, 2)" style="width:20px; height:18px; font-size:10px; padding:0; cursor:pointer; background:#eee; border:1px solid #ccc; border-radius:3px;">▼</button>
             <input type="hidden" class="inp-offset" value="${offset}">
@@ -496,7 +496,7 @@ function voegOpnameLaagToe(d = null) {
     <div class="row">
         <div style="flex:0 0 80px;" class="float-group"><input type="number" min="0" step="1" class="float-input r-count" value="${defCount}" placeholder="auto" oninput="updateRootUI()"><label class="float-label">Aantal</label></div>
         <input type="hidden" class="r-positions" value='${defPositions}'>
-        <div style="flex:1; font-size:11px; color:#666; padding-top:16px;">Aantal invullen = losse wortels die je kunt slepen</div>
+        <div class="drawing-option" style="flex:1; font-size:11px; color:#666; padding-top:16px;">Aantal invullen = losse wortels die je kunt slepen</div>
     </div>`;
   con.appendChild(div);
   updateRootUI();
@@ -545,7 +545,7 @@ function voegStabLaagToe(d = null) {
             <label class="float-label">Type</label>
             <input type="text" class="custom-input r-type-custom" value="${defT}" style="display:${d && !DATA_STABILITEITSWORTELS.includes(defT) ? "block" : "none"}" onkeyup="updateRootUI()">
         </div>
-        <div style="flex:1.5" class="float-group">
+        <div style="flex:1.5" class="float-group drawing-option">
             <select class="float-input r-style" onchange="updateRootUI()">
                 <option value="Cirkels" ${defS === "Cirkels" ? "selected" : ""}>⚪ Cirkels</option>
                 <option value="Balkjes" ${defS === "Balkjes" ? "selected" : ""}>▬ Balkjes</option>
@@ -557,8 +557,8 @@ function voegStabLaagToe(d = null) {
     <div class="row">
         <div style="flex:0 0 45px;" class="float-group"><select class="float-input r-oper" onchange="updateRootUI()">${opts(OPERATORS, defOp)}</select><label class="float-label">Op</label></div>
         <div style="flex:0 0 50px;" class="float-group"><input type="number" step="0.1" class="float-input r-diam" value="${d?.d || ""}" placeholder="cm" onkeyup="updateRootUI()"><label class="float-label">Ø</label></div>
-        <div style="flex:0 0 55px;" class="float-group"><select class="float-input r-size" onchange="updateRootUI()">${opts(SIZES, defSize)}</select><label class="float-label">Grootte</label></div>
-        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:flex-end; gap:2px;">
+        <div style="flex:0 0 55px;" class="float-group drawing-option"><select class="float-input r-size" onchange="updateRootUI()">${opts(SIZES, defSize)}</select><label class="float-label">Grootte</label></div>
+        <div class="drawing-option" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:flex-end; gap:2px;">
             <button type="button" onclick="adjustOffset(this, -2)" style="width:20px; height:18px; font-size:10px; padding:0; cursor:pointer; background:#eee; border:1px solid #ccc; border-radius:3px;">▲</button>
             <button type="button" onclick="adjustOffset(this, 2)" style="width:20px; height:18px; font-size:10px; padding:0; cursor:pointer; background:#eee; border:1px solid #ccc; border-radius:3px;">▼</button>
             <input type="hidden" class="inp-offset" value="${offset}">
@@ -567,7 +567,7 @@ function voegStabLaagToe(d = null) {
     <div class="row">
         <div style="flex:0 0 80px;" class="float-group"><input type="number" min="0" step="1" class="float-input r-count" value="${defCount}" placeholder="auto" oninput="updateRootUI()"><label class="float-label">Aantal</label></div>
         <input type="hidden" class="r-positions" value='${defPositions}'>
-        <div style="flex:1; font-size:11px; color:#666; padding-top:16px;">Aantal invullen = losse wortels die je kunt slepen</div>
+        <div class="drawing-option" style="flex:1; font-size:11px; color:#666; padding-top:16px;">Aantal invullen = losse wortels die je kunt slepen</div>
     </div>`;
   con.appendChild(div);
   updateRootUI();
@@ -631,14 +631,14 @@ function voegOndergrondKenmerkToe(d = null) {
             <label class="float-label">Kenmerk</label>
             <input type="text" class="custom-input k-type-custom" value="${defT}" style="display:${d && !DATA_KENMERKEN.includes(defT) ? "block" : "none"}" onkeyup="updateUI()">
         </div>
-        <div style="flex:1" class="float-group">
+        <div style="flex:1" class="float-group drawing-option">
             <select class="float-input k-pat" onchange="updateUI()">${optsWithCustom(ARCERINGEN, defP).replace("Zelf invullen...", "")}</select>
             <label class="float-label">Arcering</label>
         </div>
     </div>
     <div class="row" style="align-items:flex-end;">
         <div style="flex:1" class="float-group" style="margin-bottom:0;"><input type="text" class="float-input k-info" value="${d?.i || ""}" placeholder=" " onchange="updateUI()"><label class="float-label">Info</label></div>
-        <div style="display:flex; flex-direction:column; justify-content:center; margin-left:5px; gap:2px;">
+        <div class="drawing-option" style="display:flex; flex-direction:column; justify-content:center; margin-left:5px; gap:2px;">
             <button type="button" onclick="adjustOffset(this, -2)" style="width:20px; height:18px; font-size:10px; padding:0; cursor:pointer; background:#eee; border:1px solid #ccc; border-radius:3px;">▲</button>
             <button type="button" onclick="adjustOffset(this, 2)" style="width:20px; height:18px; font-size:10px; padding:0; cursor:pointer; background:#eee; border:1px solid #ccc; border-radius:3px;">▼</button>
             <input type="hidden" class="k-offset" value="${offset}">

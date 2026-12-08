@@ -573,7 +573,6 @@ body.field-mode #dashboard-container {
     overscroll-behavior-y: none;
 }
 body.field-mode #col-left,
-body.field-mode #col-vis,
 body.field-mode #col-right,
 body.field-mode #col-data,
 body.field-mode #field-photo-stage {
@@ -586,16 +585,18 @@ body.field-mode #col-data { order: 1; }
 body.field-mode #col-left { order: 2; }
 body.field-mode #col-right { order: 3; }
 body.field-mode #field-photo-stage { order: 4; }
-body.field-mode #col-vis { order: 5; }
 body.field-mode .field-photo-stage {
     padding: 10px;
     background: transparent;
     border: none;
 }
 body.field-mode .field-photo-stage .field-photo-panel { margin: 0; }
+body.field-mode #col-vis,
 body.field-mode #visual-settings,
 body.field-mode .generated-description,
-body.field-mode #advanced-options { display: none !important; }
+body.field-mode #advanced-options,
+body.field-mode .compact-color-wrapper,
+body.field-mode .drawing-option { display: none !important; }
 body.field-mode #profielgegevens-heading { scroll-margin-top: 64px; }
 body.field-mode .panel { height: auto; overflow: visible; }
 body.field-mode .row { flex-wrap: wrap; gap: 10px; }
@@ -612,12 +613,7 @@ body.field-mode .action-btn {
 }
 body.field-mode .gpo-tab-btn { width: 40px; height: 40px; font-size: 13px; }
 body.field-mode .header-btn { width: 36px; height: 36px; }
-body.field-mode .mini-swatch { width: 28px; height: 28px; }
-body.field-mode input[type="color"] { min-height: 34px; }
 body.field-mode .float-input { min-height: 36px; font-size: 16px; }
-body.field-mode .manual-root::before { width: 44px; height: 44px; }
-body.field-mode .vis-scroll-container { max-width: 100%; overflow: auto; justify-content: flex-start; }
-body.field-mode .vis-container-wrapper { min-width: max-content; }
 body.field-mode .collage-layout { padding: 10px; }
 body.field-mode .collage-header-card { align-items: flex-start; }
 body.field-mode .collage-options { flex-wrap: wrap; }
