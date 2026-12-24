@@ -3313,7 +3313,7 @@ const EXPORT_CONFIG = {
   pixelRatio: IS_MOBILE_OR_TABLET ? 2 : 3,
   backgroundColor: "white",
 };
-const BUFFER_PX = 12;
+const PROFILE_EXPORT_BOTTOM_PADDING = 12;
 
 async function captureGraphTight(elementId) {
   const node = document.getElementById(elementId);
@@ -3321,15 +3321,16 @@ async function captureGraphTight(elementId) {
   const originalDisplay = node.style.display;
   if (originalDisplay === "none") node.style.display = "flex";
   const originalWidth = node.offsetWidth;
-  const newHeight = node.scrollHeight + BUFFER_PX * 2;
+  const newHeight = node.scrollHeight + PROFILE_EXPORT_BOTTOM_PADDING;
   try {
     const dataUrl = await htmlToImage.toPng(node, {
       ...EXPORT_CONFIG,
       width: originalWidth,
       height: newHeight,
       style: {
-        "margin-top": `${BUFFER_PX}px`,
-        "margin-bottom": "0",
+        marginTop: "0",
+        marginBottom: "0",
+        boxShadow: "none",
         transform: "none",
         display: "flex",
       },
